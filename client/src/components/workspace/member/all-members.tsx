@@ -77,7 +77,8 @@ const AllMembers = () => {
       ) : null}
 
       {members?.map((member) => {
-        const name = member.userId?.name;
+        const memberUser = typeof member.userId === "string" ? undefined : member.userId;
+        const name = memberUser?.name || "Unknown member";
         const initials = getAvatarFallbackText(name);
         const avatarColor = getAvatarColor(name);
         return (
@@ -85,7 +86,7 @@ const AllMembers = () => {
             <div className="flex items-center space-x-4">
               <Avatar className="h-8 w-8">
                 <AvatarImage
-                  src={member.userId?.profilePicture || ""}
+                  src={memberUser?.profilePicture || ""}
                   alt="Image"
                 />
                 <AvatarFallback className={avatarColor}>
@@ -95,7 +96,7 @@ const AllMembers = () => {
               <div>
                 <p className="text-sm font-medium leading-none">{name}</p>
                 <p className="text-sm text-muted-foreground">
-                  {member.userId.email}
+                  {memberUser?.email || ""}
                 </p>
               </div>
             </div>
@@ -109,11 +110,11 @@ const AllMembers = () => {
                     disabled={
                       isLoading ||
                       !canChangeMemberRole ||
-                      member.userId._id === user?._id
+                      memberUser?._id === user?._id
                     }
                   >
                     {member.role.name?.toLowerCase()}{" "}
-                    {canChangeMemberRole && member.userId._id !== user?._id && (
+                    {canChangeMemberRole && memberUser?._id !== user?._id && (
                       <ChevronDown className="text-muted-foreground" />
                     )}
                   </Button>
@@ -143,7 +144,7 @@ const AllMembers = () => {
                                       onSelect={() => {
                                         handleSelect(
                                           role._id,
-                                          member.userId._id
+                                          memberUser?._id || (typeof member.userId === "string" ? member.userId : member.userId._id)
                                         );
                                       }}
                                     >

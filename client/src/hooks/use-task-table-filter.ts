@@ -1,25 +1,52 @@
-import { PermissionType } from "@/constant";
-import { UserType, WorkspaceWithMembersType } from "@/types/api.type";
-import { useEffect, useMemo, useState } from "react";
+import { useQueryState } from "nuqs";
 
-const usePermissions = (
-  user: UserType | undefined,
-  workspace: WorkspaceWithMembersType | undefined
-) => {
-  const [permissions, setPermissions] = useState<PermissionType[]>([]);
+const useTaskTableFilter = () => {
+  const [keyword, setKeyword] = useQueryState("keyword", { defaultValue: "" });
+  const [projectId, setProjectId] = useQueryState("projectId", {
+    defaultValue: "",
+  });
+  const [assignedTo, setAssignedTo] = useQueryState("assignedTo", {
+    defaultValue: "",
+  });
+  const [priority, setPriority] = useQueryState("priority", {
+    defaultValue: "",
+  });
+  const [status, setStatus] = useQueryState("status", { defaultValue: "" });
+  const [dueDate, setDueDate] = useQueryState("dueDate", { defaultValue: "" });
 
-  useEffect(() => {
-    if (user && workspace) {
-      const member = workspace.members.find(
-        (member) => member.userId === user._id
-      );
-      if (member) {
-        setPermissions(member.role.permissions || []);
-      }
-    }
-  }, [user, workspace]);
+  const isFiltered =
+    !!keyword ||
+    !!projectId ||
+    !!assignedTo ||
+    !!priority ||
+    !!status ||
+    !!dueDate;
 
-  return useMemo(() => permissions, [permissions]);
+  const onReset = () => {
+    setKeyword("");
+    setProjectId("");
+    setAssignedTo("");
+    setPriority("");
+    setStatus("");
+    setDueDate("");
+  };
+
+  return {
+    keyword,
+    setKeyword,
+    projectId,
+    setProjectId,
+    assignedTo,
+    setAssignedTo,
+    priority,
+    setPriority,
+    status,
+    setStatus,
+    dueDate,
+    setDueDate,
+    isFiltered,
+    onReset,
+  };
 };
 
-export default usePermissions;
+export default useTaskTableFilter;

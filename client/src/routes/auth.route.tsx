@@ -14,7 +14,12 @@ const AuthRoute = () => {
 
   if (!user) return <Outlet />;
 
-  return <Navigate to={`workspace/${user.currentWorkspace?._id}`} replace />;
+  const currentWorkspaceId = typeof user.currentWorkspace === "string"
+    ? user.currentWorkspace
+    : user.currentWorkspace?._id;
+  return currentWorkspaceId
+    ? <Navigate to={`/workspace/${currentWorkspaceId}`} replace />
+    : <Outlet />;
 };
 
 export default AuthRoute;

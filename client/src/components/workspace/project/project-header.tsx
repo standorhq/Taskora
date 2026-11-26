@@ -52,7 +52,7 @@ const ProjectHeader = () => {
           <EditProjectDialog project={project} />
         </PermissionsGuard>
       </div>
-      <CreateTaskDialog projectId={projectId} />
+      <CreateTaskDialog />
     </div>
   );
 };

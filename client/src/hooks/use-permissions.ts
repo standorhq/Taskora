@@ -1,4 +1,4 @@
-import { PermissionType } from "@/constant";
+import { PermissionType, Permissions } from "@/constant";
 import { UserType, WorkspaceWithMembersType } from "@/types/api.type";
 import { useEffect, useMemo, useState } from "react";
 
@@ -11,10 +11,10 @@ const usePermissions = (
   useEffect(() => {
     if (user && workspace) {
       const member = workspace.members.find(
-        (member) => member.userId === user._id
+        (member) => (typeof member.userId === "string" ? member.userId : member.userId._id) === user._id
       );
       if (member) {
-        setPermissions(member.role.permissions || []);
+        setPermissions((member.role.permissions || []).filter((permission): permission is PermissionType => permission in Permissions));
       }
     }
   }, [user, workspace]);

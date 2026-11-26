@@ -23,7 +23,8 @@ const RecentMembers = () => {
 
       <ul role="list" className="space-y-3">
         {members.map((member, index) => {
-          const name = member?.userId?.name || "";
+          const memberUser = typeof member.userId === "string" ? undefined : member.userId;
+          const name = memberUser?.name || "Unknown member";
           const initials = getAvatarFallbackText(name);
           const avatarColor = getAvatarColor(name);
           return (
@@ -36,7 +37,7 @@ const RecentMembers = () => {
               <div className="flex-shrink-0">
                 <Avatar className="h-9 w-9 sm:flex">
                   <AvatarImage
-                    src={member.userId.profilePicture || ""}
+                    src={memberUser?.profilePicture || ""}
                     alt="Avatar"
                   />
                   <AvatarFallback className={avatarColor}>
@@ -48,7 +49,7 @@ const RecentMembers = () => {
               {/* Member Details */}
               <div className="flex flex-col">
                 <p className="text-sm font-medium text-gray-900">
-                  {member.userId.name}
+                  {name}
                 </p>
                 <p className="text-sm text-gray-500">{member.role.name}</p>
               </div>
